@@ -2,7 +2,18 @@
 
 **Sarvam-powered. Voice-first. Built for Bharat.**
 
-VoKha (Voice Khata Book) is a bilingual **Telugu (`te-IN`) and Hindi (`hi-IN`)** voice-first accounting ledger and PWA built for neighborhood kirana shops and small businesses. All accounting data stays local-first on the device in IndexedDB (via Dexie), while **five Sarvam AI models** power speech recognition, intent extraction, business queries, natural reminders, spoken briefings, and bill scanning behind a secure Express backend.
+**Try it out:** [https://voice-khata-jade.vercel.app/](https://voice-khata-jade.vercel.app/) *(No login required — opens directly with sample shop data ready to explore.)*
+
+VoKha (Voice Khata Book) is a bilingual **Telugu (`te-IN`) and Hindi (`hi-IN`)** voice-first accounting ledger and PWA built for local shops and small businesses. All accounting data stays local-first on the device in IndexedDB (via Dexie), while **five Sarvam AI models** power speech recognition, intent extraction, business queries, natural reminders, spoken briefings, and bill scanning behind a secure server backend.
+
+### Quick Steps to Try
+1. Open the live link and watch the rolling green shop shutter reveal the dashboard (unmute for sound or click Skip).
+2. Switch between **Telugu** and **Hindi** at the top to update the entire interface.
+3. On **Home**, tap **Play Briefing** to hear today's summary via Bulbul v4 Flash.
+4. On **Voice**, speak or type a transaction, optionally enable name boosting (**Saaras keyterms**), review the draft, and confirm.
+5. On **Scan**, pick the built-in Telugu or Hindi sample bill (or use the live camera) to extract rows with Sarvam Vision.
+6. On **Queries**, ask a question (or tap a quick prompt) for exact local totals and a spoken answer.
+7. Tap **Send Reminder** next to any pending due to refine the message with Mayura v1, open WhatsApp, or download a Bulbul voice note.
 
 ---
 
@@ -38,7 +49,7 @@ Tested end-to-end against `sarvam-vision-v1`:
 ### Accounting & Local-First Data
 - **Integer-Paise Ledger**: All balances and entries are stored in safe integer paise inside IndexedDB (`voice_khata_bilingual_v1` via Dexie)—zero floating-point rounding drift.
 - **Append-Only Safety**: Mistakes are corrected via **one-level reversals** rather than deleting history.
-- **Auto-Seeded Sample Shop**: Realistic bilingual kirana parties and transactions load once on first launch (tracked via `localStorage`) and can be cleared or reloaded anytime.
+- **Auto-Seeded Sample Shop**: Realistic bilingual sample parties and transactions load once on first launch (tracked via `localStorage`) and can be cleared or reloaded anytime.
 - **Cross-Script Fuzzy Matching**: Optional `altName` aliases match parties spoken in Telugu, Hindi, or English.
 
 ### Voice, Queries & Reminders
@@ -49,7 +60,8 @@ Tested end-to-end against `sarvam-vision-v1`:
 
 ### Snap-to-Khata Bill Scanning (`Scan` tab)
 - **Live In-App Camera Modal**: Real `navigator.mediaDevices.getUserMedia` camera preview with front/back camera flip, JPEG frame capture, automatic stream cleanup, and graceful upload fallback if camera access is unavailable or denied.
-- **Sample Bills Included**: Built-in one-tap **Telugu (`₹4,400`)** and **Hindi (`₹4,500`)** wholesale kirana invoice thumbnails for immediate testing.
+- **Sample Bills Included**: Built-in one-tap **Telugu (`₹4,400`)** and **Hindi (`₹4,500`)** wholesale invoice thumbnails for immediate testing.
+- **Auto Image Compression**: Large bill photos (`>1.8 MB`) are automatically compressed client-side before upload to stay comfortably under Vercel's 4.5 MB serverless payload limit while preserving OCR sharpness.
 - **Editable Review Queue**: Every extracted row can be edited (type, amount, payment method, party/new party, date, note) or removed before confirming, with per-row idempotency (`vision-${row.id}`).
 
 ### Mobile, Desktop & PWA Support
@@ -62,7 +74,7 @@ Tested end-to-end against `sarvam-vision-v1`:
 
 ## Backend API Routes
 
-All routes live in `server.ts` backed by `server/sarvam.ts` and `server/vision.ts`:
+All routes live in the shared `server/app.ts` factory (used by both `server.ts` locally and Vercel's `api/index.ts` serverless handler with explicit `.js` ESM imports), backed by `server/sarvam.ts` and `server/vision.ts`:
 
 | Method | Route | Purpose | Limits & Validation |
 | --- | --- | --- | --- |
@@ -122,7 +134,7 @@ src/
     ledger.ts                      # Zod schemas, integer-paise math, reversals, fuzzy matching
     queries.ts                     # Deterministic local query resolver, day-close summary, templates
     i18n.ts                        # Complete Telugu (te-IN) and Hindi (hi-IN) copy decks
-    sampleData.ts                  # Localized sample kirana parties and transactions
+    sampleData.ts                  # Localized sample shop parties and transactions
   services/
     database.ts                    # Dexie IndexedDB persistence
     voiceClient.ts                 # Typed client wrappers for /api/voice/* and /api/vision/*
