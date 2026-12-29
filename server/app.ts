@@ -1,8 +1,7 @@
-import 'dotenv/config';
 import express, { type ErrorRequestHandler, type Express } from 'express';
 import path from 'node:path';
 import multer from 'multer';
-import { languageCodeSchema } from '../src/domain/ledger';
+import { languageCodeSchema } from '../src/domain/ledger.js';
 import {
   adaptReminderRequestSchema,
   adaptReminderWithMayura,
@@ -17,12 +16,12 @@ import {
   synthesizeWithSarvam,
   transcribeWithSarvam,
   VoiceApiError,
-} from './sarvam';
+} from './sarvam.js';
 import {
   isAcceptedScanMimeType,
   MAX_SCAN_BYTES,
   scanBillWithSarvamVision,
-} from './vision';
+} from './vision.js';
 
 const upload = multer({
   storage: multer.memoryStorage(),

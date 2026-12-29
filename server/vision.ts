@@ -3,8 +3,8 @@ import {
   entryKindSchema,
   type EntryKind,
   type LanguageCode,
-} from '../src/domain/ledger';
-import { readSarvamConfig, VoiceApiError } from './sarvam';
+} from '../src/domain/ledger.js';
+import { readSarvamConfig, VoiceApiError } from './sarvam.js';
 
 export const MAX_SCAN_BYTES = 6 * 1024 * 1024;
 export const SARVAM_DOC_AI_BASE = 'https://api.sarvam.ai/doc-ai/v1';

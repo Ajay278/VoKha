@@ -8,7 +8,7 @@ import {
   type LanguageCode,
   type TransactionIntent,
   type TranscriptResponse,
-} from '../src/domain/ledger';
+} from '../src/domain/ledger.js';
 
 export const MAX_AUDIO_BYTES = 4 * 1024 * 1024;
 export const MAX_KEYTERMS = 50;
