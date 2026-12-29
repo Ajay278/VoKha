@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #F7F6F2;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EFECE5;
+  --color-hairline: #E4DFD5;
+  --color-ink: #17221B;
+  --color-ink-muted: #58635C;
+  --color-ledger: #14533D;
+  --color-ledger-hover: #0F3F2E;
+  --color-ledger-soft: #E8F1ED;
+  --color-udhar: #B45309;
+  --color-udhar-soft: #FBF2E4;
+  --color-due: #9F1239;
+  --color-due-soft: #F9EBEF;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-ledger);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.font-shutter-brand {
+  font-family: "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-shutter-copy {
+  font-family: "Inter", "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+}
+
+/* Seamless full-viewport metallic forest-green rolling shutter slats */
+.shutter-slats-bg {
+  background-color: #003828;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      #001b13 0px,
+      #002f22 2px,
+      #0a684d 7px,
+      #024934 15px,
+      #003123 22px,
+      #001811 26px
+    );
+}
+
+/* Soft horizontal edge blend on desktop wide screens so the 3:4 artwork merges into full-width slats */
+@media (min-width: 768px) {
+  .shutter-artwork-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  }
+}
+
+.shutter-overlay {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  box-shadow: 0 28px 70px rgba(0, 12, 8, 0.55);
+}
+
+.shutter-roll-up {
+  transform: translate3d(0, -104%, 0);
+  transition: transform 1650ms cubic-bezier(0.32, 0.04, 0.22, 1);
+}
+
+.shutter-skip-up {
+  transform: translate3d(0, -104%, 0);
+  transition: transform 320ms cubic-bezier(0.32, 0.04, 0.22, 1);
+}
+
+.shutter-fade-out {
+  opacity: 0;
+  transition: opacity 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .shutter-fade-out {
+    transition-duration: 240ms !important;
+  }
+}

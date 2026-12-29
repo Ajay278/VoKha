@@ -1,0 +1,6 @@
+{
+  "name": "Voice Khata",
+  "description": "Bilingual Telugu and Hindi voice-first accounting ledger for local kirana shops powered by Sarvam AI.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
